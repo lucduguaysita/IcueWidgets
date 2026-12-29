@@ -1,0 +1,23 @@
+{
+  "en": {
+    "translation": {
+      "Flight Director": "Flight Director",
+      "Find sensors automatically": "Find sensors automatically",
+      "Coolant (horizon)": "Coolant (horizon)",
+      "CPU temperature (left tape)": "CPU temperature (left tape)",
+      "GPU temperature (right tape)": "GPU temperature (right tape)",
+      "CPU load (bank left)": "CPU load (bank left)",
+      "GPU load (bank right)": "GPU load (bank right)",
+      "Pump speed (compass)": "Pump speed (compass)",
+      "Coolant caution (horizon)": "Coolant caution (horizon)",
+      "Coolant warning": "Coolant warning",
+      "CPU caution": "CPU caution",
+      "CPU warning": "CPU warning",
+      "GPU caution": "GPU caution",
+      "GPU warning": "GPU warning",
+      "Sensors": "Sensors",
+      "Turn automatic detection off to use the sensors picked here": "Turn automatic detection off to use the sensors picked here",
+      "Limits": "Limits"
+    }
+  }
+}

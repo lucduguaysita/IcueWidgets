@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>tr('Flight Director')</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-widget-preview" content="resources/preview.png" />
+<meta name="x-icue-property" content="autoDetect" data-label="tr('Find sensors automatically')" data-type="switch" data-default="true" />
+<meta name="x-icue-property" content="coolantSensor" data-label="tr('Coolant (horizon)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', '')" />
+<meta name="x-icue-property" content="cpuSensor" data-label="tr('CPU temperature (left tape)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'cpu-temp')" />
+<meta name="x-icue-property" content="gpuSensor" data-label="tr('GPU temperature (right tape)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'gpu-temp')" />
+<meta name="x-icue-property" content="cpuLoadSensor" data-label="tr('CPU load (bank left)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', '')" />
+<meta name="x-icue-property" content="gpuLoadSensor" data-label="tr('GPU load (bank right)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'gpu-load')" />
+<meta name="x-icue-property" content="pumpSensor" data-label="tr('Pump speed (compass)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('pump', '')" />
+<meta name="x-icue-property" content="coolantCaution" data-label="tr('Coolant caution (horizon)')" data-type="slider" data-default="45" data-min="30" data-max="58" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="coolantWarning" data-label="tr('Coolant warning')" data-type="slider" data-default="55" data-min="31" data-max="59" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="cpuCaution" data-label="tr('CPU caution')" data-type="slider" data-default="90" data-min="50" data-max="104" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="cpuWarning" data-label="tr('CPU warning')" data-type="slider" data-default="100" data-min="51" data-max="105" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="gpuCaution" data-label="tr('GPU caution')" data-type="slider" data-default="80" data-min="50" data-max="94" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="gpuWarning" data-label="tr('GPU warning')" data-type="slider" data-default="88" data-min="51" data-max="95" data-step="1" data-unit-label="' C'" />
+<script type="application/json" id="x-icue-groups">
+[
+  {
+    "title": "tr('Sensors')",
+    "properties": [
+      "autoDetect",
+      "coolantSensor",
+      "cpuSensor",
+      "gpuSensor",
+      "cpuLoadSensor",
+      "gpuLoadSensor",
+      "pumpSensor"
+    ],
+    "info": "tr('Turn automatic detection off to use the sensors picked here')"
+  },
+  {
+    "title": "tr('Limits')",
+    "properties": [
+      "coolantCaution",
+      "coolantWarning",
+      "cpuCaution",
+      "cpuWarning",
+      "gpuCaution",
+      "gpuWarning"
+    ]
+  }
+]
+</script>
+<link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+<svg id="pfd" viewBox="0 0 480 480" role="img" aria-label="PC temperatures shown as a flight display">
+  <defs>
+    <clipPath id="attClip"><rect x="124" y="92" width="232" height="232" rx="24" /></clipPath>
+    <clipPath id="ladderClip"><circle cx="240" cy="208" r="78" /></clipPath>
+    <clipPath id="cpuClip"><rect x="44" y="112" width="68" height="192" /></clipPath>
+    <clipPath id="gpuClip"><rect x="368" y="112" width="68" height="192" /></clipPath>
+    <clipPath id="cpuNum"><rect x="32" y="186" width="72" height="44" /></clipPath>
+    <clipPath id="gpuNum"><rect x="376" y="186" width="72" height="44" /></clipPath>
+  </defs>
+  <rect width="480" height="480" fill="#000" />
+  <rect x="128" y="30" width="110" height="28" fill="#3c3c3c" /><rect x="242" y="30" width="110" height="28" fill="#3c3c3c" />
+  <text id="cpuLoad" class="green f20" x="183" y="51">CPU ---</text>
+  <text id="gpuLoad" class="green f20" x="297" y="51">GPU ---</text>
+  <text id="status" class="f24" x="240" y="83"></text>
+  <g id="att">
+    <g clip-path="url(#attClip)">
+      <rect x="124" y="92" width="232" height="232" fill="#4169e1" />
+      <g id="roll"><g id="pitch"></g><g clip-path="url(#ladderClip)"><g id="ladder"></g></g><g id="bankPtr"><path d="M240 112 L230 128 L250 128 Z M229 131 H251 V136 H229 Z" fill="none" stroke="#fff" stroke-width="2.5" /></g></g>
+      <g id="bankScale"></g>
+      <path d="M232 92 H248 L240 107 Z" fill="#fff" />
+      <path d="M160 204 H206 V226 H198 V212 H160 Z M320 204 H274 V226 H282 V212 H320 Z" fill="#000" stroke="#fff" stroke-width="2" />
+      <g id="fd"><path id="fdH" d="M180 208 H300" /><path id="fdV" d="M240 148 V268" /></g>
+      <rect x="235" y="203" width="10" height="10" fill="#000" stroke="#fff" stroke-width="2" />
+    </g>
+    <g class="flag"><rect x="124" y="92" width="232" height="232" rx="24" fill="#000" stroke="#3c3c3c" stroke-width="2" /><rect x="172" y="186" width="136" height="44" fill="#000" stroke="#ffb000" stroke-width="3" /><text x="240" y="217" class="amber f24">COOLANT</text></g>
+  </g>
+  <g id="cpu">
+    <rect x="44" y="112" width="68" height="192" fill="#3c3c3c" />
+    <g clip-path="url(#cpuClip)"><g id="cpuTape"></g></g>
+    <path d="M30 184 H106 V200 L116 208 L106 216 V232 H30 Z" fill="#000" stroke="#fff" stroke-width="2.5" />
+    <g clip-path="url(#cpuNum)"><g id="cpuDrums"></g></g>
+    <g class="flag"><rect x="26" y="112" width="94" height="192" fill="#000" /><rect x="48" y="190" width="60" height="36" fill="#000" stroke="#ffb000" stroke-width="3" /><text x="78" y="217" class="amber f24">CPU</text></g>
+    <text id="cpuLim" class="mag f24" x="84" y="104"></text>
+    <text class="green f24" x="84" y="332">CPU</text>
+  </g>
+  <g id="gpu">
+    <rect x="368" y="112" width="68" height="192" fill="#3c3c3c" />
+    <g clip-path="url(#gpuClip)"><g id="gpuTape"></g></g>
+    <path d="M450 184 H374 V200 L364 208 L374 216 V232 H450 Z" fill="#000" stroke="#fff" stroke-width="2.5" />
+    <g clip-path="url(#gpuNum)"><g id="gpuDrums"></g></g>
+    <g class="flag"><rect x="360" y="112" width="94" height="192" fill="#000" /><rect x="372" y="190" width="60" height="36" fill="#000" stroke="#ffb000" stroke-width="3" /><text x="402" y="217" class="amber f24">GPU</text></g>
+    <text id="gpuLim" class="mag f24" x="396" y="104"></text>
+    <text class="green f24" x="396" y="332">GPU</text>
+  </g>
+  <text id="coolant" x="240" y="366"><tspan class="green f24">COOLANT </tspan><tspan id="coolantVal" class="f38">---</tspan></text>
+  <g id="pump">
+    <circle cx="240" cy="604" r="210" fill="#3c3c3c" />
+    <g id="card"></g>
+    <path d="M230 378 H250 L240 394 Z" fill="#000" stroke="#fff" stroke-width="2.5" />
+    <text class="green f20" x="240" y="460">PUMP x100</text>
+  </g>
+</svg>
+<script src="scripts/pfd.js"></script>
+</body>
+</html>

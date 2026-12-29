@@ -1,0 +1,16 @@
+{
+  "en": {
+    "translation": {
+      "Coolant Gauge": "Coolant Gauge",
+      "Find sensors automatically": "Find sensors automatically",
+      "Coolant (dial)": "Coolant (dial)",
+      "Left counter": "Left counter",
+      "Right counter": "Right counter",
+      "Caution from": "Caution from",
+      "Warning from": "Warning from",
+      "Sensors": "Sensors",
+      "Turn automatic detection off to use the three sensors picked here": "Turn automatic detection off to use the three sensors picked here",
+      "Coolant limits": "Coolant limits"
+    }
+  }
+}

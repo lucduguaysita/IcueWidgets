@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>tr('Coolant Gauge')</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-widget-preview" content="resources/preview.png" />
+<meta name="x-icue-property" content="autoDetect" data-label="tr('Find sensors automatically')" data-type="switch" data-default="true" />
+<meta name="x-icue-property" content="coolantSensor" data-label="tr('Coolant (dial)')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', '')" />
+<meta name="x-icue-property" content="leftSensor" data-label="tr('Left counter')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'cpu-temp')" />
+<meta name="x-icue-property" content="rightSensor" data-label="tr('Right counter')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'gpu-temp')" />
+<meta name="x-icue-property" content="cautionTemp" data-label="tr('Caution from')" data-type="slider" data-default="45" data-min="30" data-max="58" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="warningTemp" data-label="tr('Warning from')" data-type="slider" data-default="55" data-min="31" data-max="59" data-step="1" data-unit-label="' C'" />
+<script type="application/json" id="x-icue-groups">
+[
+  { "title": "tr('Sensors')", "properties": ["autoDetect", "coolantSensor", "leftSensor", "rightSensor"], "info": "tr('Turn automatic detection off to use the three sensors picked here')" },
+  { "title": "tr('Coolant limits')", "properties": ["cautionTemp", "warningTemp"] }
+]
+</script>
+<link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+<svg id="gauge" viewBox="0 0 480 480" role="img" aria-label="Coolant temperature gauge">
+  <defs>
+    <radialGradient id="face" cx="50%" cy="38%" r="65%"><stop offset="0" stop-color="#1d2022" /><stop offset="1" stop-color="#0a0b0c" /></radialGradient>
+    <linearGradient id="drum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".85" /><stop offset=".3" stop-color="#000" stop-opacity="0" /><stop offset=".7" stop-color="#000" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".85" /></linearGradient>
+    <pattern id="stripe" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="#c8201c" /><rect width="6" height="16" fill="#f4f1e6" /></pattern>
+    <clipPath id="mainClip"><rect x="172" y="292" width="136" height="58" /></clipPath>
+  </defs>
+  <circle cx="240" cy="240" r="240" fill="url(#face)" />
+  <g id="arcs"></g>
+  <g id="ticks"></g>
+  <g id="plate"><rect id="plateBox" x="160" y="122" width="160" height="38" rx="3" /><text id="plateText" x="240" y="150">COOLANT</text></g>
+  <text class="unit" x="240" y="186">DEG C</text>
+  <g id="mainWin">
+    <rect class="win" x="170" y="290" width="140" height="62" rx="4" />
+    <g clip-path="url(#mainClip)"><g id="drums"></g><rect x="172" y="292" width="136" height="58" fill="url(#drum)" /></g>
+  </g>
+  <g class="sub"><rect class="win" x="142" y="366" width="92" height="48" rx="4" /><text class="num" id="leftVal" x="188" y="404">---</text><text class="lab" id="leftLab" x="190" y="440">CPU</text></g>
+  <g class="sub"><rect class="win" x="246" y="366" width="92" height="48" rx="4" /><text class="num" id="rightVal" x="292" y="404">---</text><text class="lab" id="rightLab" x="290" y="440">GPU</text></g>
+  <g id="needle"><path d="M240 34 L247 62 L247 240 L233 240 L233 62 Z" fill="#f4f1e6" /><path d="M234 240 L232 288 L248 288 L246 240 Z" fill="#26292b" /></g>
+  <circle cx="240" cy="240" r="24" fill="#26292b" stroke="#3b3f42" stroke-width="2" /><circle cx="240" cy="240" r="6" fill="#0a0b0c" />
+  <g id="flag"><rect x="170" y="290" width="140" height="62" rx="4" fill="url(#stripe)" /><rect x="200" y="300" width="80" height="42" fill="#c8201c" /><text x="240" y="333">OFF</text></g>
+</svg>
+<script src="scripts/gauge.js"></script>
+</body>
+</html>

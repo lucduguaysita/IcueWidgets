@@ -1,0 +1,21 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+#gauge { display: block; width: 100vmin; height: 100vmin; margin: auto; }
+text { font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", Arial, sans-serif; fill: #f4f1e6; text-anchor: middle; font-weight: 600; }
+.dialnum { font-size: 40px; }
+.unit { font-size: 22px; }
+.win { fill: #000; stroke: #4a4f52; stroke-width: 2; }
+#plateBox { fill: none; }
+#plateText { font-size: 30px; }
+#drums text { font-size: 54px; }
+.num { font-size: 38px; }
+.lab { font-size: 24px; }
+#flag { display: none; }
+#flag text { font-size: 34px; }
+.fault #flag { display: inline; }
+.fault #mainWin { display: none; }
+.caution #plateBox { fill: #ffb000; }
+.caution #plateText { fill: #000; }
+.caution #drums text { fill: #ffb000; }
+.warning #plateBox { fill: #d9231e; }
+.warning #plateText { fill: #fff; }
+.warning #drums text { fill: #ff5a4f; }

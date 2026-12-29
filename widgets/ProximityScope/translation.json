@@ -1,0 +1,18 @@
+{
+  "en": {
+    "translation": {
+      "Proximity Scope": "Proximity Scope",
+      "Find coolant and pump automatically": "Find coolant and pump automatically",
+      "Coolant temperature": "Coolant temperature",
+      "Pump speed": "Pump speed",
+      "CPU limit": "CPU limit",
+      "GPU limit": "GPU limit",
+      "Other sensors limit": "Other sensors limit",
+      "Coolant caution": "Coolant caution",
+      "Coolant warning": "Coolant warning",
+      "Sensors": "Sensors",
+      "CPU, GPU and system contacts are always found automatically": "CPU, GPU and system contacts are always found automatically",
+      "Limits": "Limits"
+    }
+  }
+}

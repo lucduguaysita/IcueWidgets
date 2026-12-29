@@ -1,0 +1,23 @@
+{
+  "author": "Luc",
+  "id": "com.luc.proximityscope",
+  "name": "Proximity Scope",
+  "description": "Sweeping scope for round pump LCDs: every temperature sensor is a contact that closes in as it nears its limit",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.47",
+  "min_framework_version": "1.0.0",
+  "os": [
+    {
+      "platform": "windows"
+    }
+  ],
+  "supported_devices": [
+    {
+      "type": "pump_lcd"
+    }
+  ],
+  "required_plugins": [
+    "widgetbuilder.sensorsdataprovider:Sensors:1.0"
+  ]
+}

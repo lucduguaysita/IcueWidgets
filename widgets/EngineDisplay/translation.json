@@ -1,0 +1,27 @@
+{
+  "en": {
+    "translation": {
+      "Engine Display": "Engine Display",
+      "Find sensors automatically": "Find sensors automatically",
+      "Coolant temperature": "Coolant temperature",
+      "CPU temperature": "CPU temperature",
+      "GPU temperature": "GPU temperature",
+      "CPU load": "CPU load",
+      "GPU load": "GPU load",
+      "Pump speed": "Pump speed",
+      "CPU power": "CPU power",
+      "GPU power": "GPU power",
+      "CPU fan": "CPU fan",
+      "GPU fan": "GPU fan",
+      "Coolant caution": "Coolant caution",
+      "Coolant warning": "Coolant warning",
+      "CPU caution": "CPU caution",
+      "CPU warning": "CPU warning",
+      "GPU caution": "GPU caution",
+      "GPU warning": "GPU warning",
+      "Sensors": "Sensors",
+      "Turn automatic detection off to use the sensors picked here": "Turn automatic detection off to use the sensors picked here",
+      "Limits": "Limits"
+    }
+  }
+}

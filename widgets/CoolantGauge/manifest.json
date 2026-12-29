@@ -1,0 +1,13 @@
+{
+  "author": "Luc",
+  "id": "com.luc.coolantgauge",
+  "name": "Coolant Gauge",
+  "description": "Aircraft-style coolant temperature indicator with CPU and GPU counters, for round pump LCDs",
+  "version": "1.0.0",
+  "preview_icon": "resources/icon.svg",
+  "min_app_version": "5.47",
+  "min_framework_version": "1.0.0",
+  "os": [{ "platform": "windows" }],
+  "supported_devices": [{ "type": "pump_lcd" }],
+  "required_plugins": ["widgetbuilder.sensorsdataprovider:Sensors:1.0"]
+}

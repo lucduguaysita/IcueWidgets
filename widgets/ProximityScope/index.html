@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>tr('Proximity Scope')</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-widget-preview" content="resources/preview.png" />
+<meta name="x-icue-property" content="autoDetect" data-label="tr('Find coolant and pump automatically')" data-type="switch" data-default="true" />
+<meta name="x-icue-property" content="coolantSensor" data-label="tr('Coolant temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', '')" />
+<meta name="x-icue-property" content="pumpSensor" data-label="tr('Pump speed')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('pump', '')" />
+<meta name="x-icue-property" content="cpuLimit" data-label="tr('CPU limit')" data-type="slider" data-default="100" data-min="60" data-max="105" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="gpuLimit" data-label="tr('GPU limit')" data-type="slider" data-default="88" data-min="60" data-max="95" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="systemLimit" data-label="tr('Other sensors limit')" data-type="slider" data-default="80" data-min="50" data-max="100" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="coolantCaution" data-label="tr('Coolant caution')" data-type="slider" data-default="45" data-min="30" data-max="58" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="coolantWarning" data-label="tr('Coolant warning')" data-type="slider" data-default="55" data-min="31" data-max="59" data-step="1" data-unit-label="' C'" />
+<script type="application/json" id="x-icue-groups">
+[
+  {
+    "title": "tr('Sensors')",
+    "properties": [
+      "autoDetect",
+      "coolantSensor",
+      "pumpSensor"
+    ],
+    "info": "tr('CPU, GPU and system contacts are always found automatically')"
+  },
+  {
+    "title": "tr('Limits')",
+    "properties": [
+      "cpuLimit",
+      "gpuLimit",
+      "systemLimit",
+      "coolantCaution",
+      "coolantWarning"
+    ]
+  }
+]
+</script>
+<link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+<canvas id="scope" width="480" height="480" role="img" aria-label="Temperature sensors shown as contacts on a scope"></canvas>
+<script src="scripts/scope.js"></script>
+</body>
+</html>

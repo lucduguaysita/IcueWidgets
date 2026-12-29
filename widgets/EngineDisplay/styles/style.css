@@ -1,0 +1,14 @@
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
+#eicas { display: block; width: 100vmin; height: 100vmin; margin: auto; }
+text { font-family: Bahnschrift, "DIN Alternate", "Roboto Condensed", Arial, sans-serif; fill: #f2f2ec; }
+.mid { text-anchor: middle; } .end { text-anchor: end; }
+.f20 { font-size: 20px; } .f22 { font-size: 22px; } .f24 { font-size: 24px; } .f26 { font-size: 26px; } .f28 { font-size: 28px; } .f34 { font-size: 34px; }
+.val { font-size: 38px; text-anchor: end; }
+.cyan { fill: #35c4ff; } .green { fill: #00f000; } .amber { fill: #ffb000; } .red { fill: #ff4a3d; }
+.sector { fill: #343748; }
+.arc { fill: none; stroke: #d8d8d0; stroke-width: 3; }
+.box { fill: #05070a; stroke: #d8d8d0; stroke-width: 2.5; }
+.needle { stroke: #f2f2ec; stroke-width: 5; }
+.caution .val { fill: #ffb000; } .caution .needle, .caution .box { stroke: #ffb000; }
+.warning .val { fill: #ff4a3d; } .warning .needle, .warning .box { stroke: #ff4a3d; }
+.lost .val { fill: #ffb000; } .lost .needle, .lost .sector, .lost .bug { display: none; }

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>tr('Engine Display')</title>
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+<meta name="x-icue-widget-preview" content="resources/preview.png" />
+<meta name="x-icue-property" content="autoDetect" data-label="tr('Find sensors automatically')" data-type="switch" data-default="true" />
+<meta name="x-icue-property" content="coolantSensor" data-label="tr('Coolant temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', '')" />
+<meta name="x-icue-property" content="cpuSensor" data-label="tr('CPU temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'cpu-temp')" />
+<meta name="x-icue-property" content="gpuSensor" data-label="tr('GPU temperature')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('temperature', 'gpu-temp')" />
+<meta name="x-icue-property" content="cpuLoadSensor" data-label="tr('CPU load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', '')" />
+<meta name="x-icue-property" content="gpuLoadSensor" data-label="tr('GPU load')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('load', 'gpu-load')" />
+<meta name="x-icue-property" content="pumpSensor" data-label="tr('Pump speed')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('pump', '')" />
+<meta name="x-icue-property" content="cpuPowerSensor" data-label="tr('CPU power')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('power', 'package')" />
+<meta name="x-icue-property" content="gpuPowerSensor" data-label="tr('GPU power')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('power', 'total-power-draw')" />
+<meta name="x-icue-property" content="cpuFanSensor" data-label="tr('CPU fan')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('fan', '')" />
+<meta name="x-icue-property" content="gpuFanSensor" data-label="tr('GPU fan')" data-type="sensors-combobox" data-default="plugins.Sensorsdataprovider.getDefaultSensorIdBlock('fan', '')" />
+<meta name="x-icue-property" content="coolantCaution" data-label="tr('Coolant caution')" data-type="slider" data-default="45" data-min="30" data-max="58" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="coolantWarning" data-label="tr('Coolant warning')" data-type="slider" data-default="55" data-min="31" data-max="59" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="cpuCaution" data-label="tr('CPU caution')" data-type="slider" data-default="90" data-min="50" data-max="104" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="cpuWarning" data-label="tr('CPU warning')" data-type="slider" data-default="100" data-min="51" data-max="105" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="gpuCaution" data-label="tr('GPU caution')" data-type="slider" data-default="80" data-min="50" data-max="94" data-step="1" data-unit-label="' C'" />
+<meta name="x-icue-property" content="gpuWarning" data-label="tr('GPU warning')" data-type="slider" data-default="88" data-min="51" data-max="95" data-step="1" data-unit-label="' C'" />
+<script type="application/json" id="x-icue-groups">
+[
+  {
+    "title": "tr('Sensors')",
+    "properties": [
+      "autoDetect",
+      "coolantSensor",
+      "cpuSensor",
+      "gpuSensor",
+      "cpuLoadSensor",
+      "gpuLoadSensor",
+      "pumpSensor",
+      "cpuPowerSensor",
+      "gpuPowerSensor",
+      "cpuFanSensor",
+      "gpuFanSensor"
+    ],
+    "info": "tr('Turn automatic detection off to use the sensors picked here')"
+  },
+  {
+    "title": "tr('Limits')",
+    "properties": [
+      "coolantCaution",
+      "coolantWarning",
+      "cpuCaution",
+      "cpuWarning",
+      "gpuCaution",
+      "gpuWarning"
+    ]
+  }
+]
+</script>
+<link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+<svg id="eicas" viewBox="0 0 480 480" role="img" aria-label="CPU and GPU readings shown as an aircraft engine display">
+  <rect width="480" height="480" fill="#05070a" />
+  <text class="mid f20" x="240" y="36">NO SMOKING ON</text>
+  <text id="status" class="mid f28" x="240" y="63"></text>
+  <text class="cyan mid f24" x="104" y="88">CPU</text><text id="cpuAvg" class="green end f26" x="222" y="88"></text>
+  <text class="cyan mid f24" x="282" y="88">GPU</text><text id="gpuAvg" class="green end f26" x="400" y="88"></text>
+  <g id="cpuLoad" transform="translate(136 138)">
+    <path id="cpuLoadSector" class="sector" />
+    <path class="arc" d="M62 0 A62 62 0 1 1 -53.69 -31.00" />
+    <g id="cpuLoadMarks"></g>
+    <line id="cpuLoadNeedle" class="needle" x1="0" y1="0" x2="64" y2="0" />
+    <rect class="box" x="2" y="-46" width="90" height="40" />
+    <text id="cpuLoadVal" class="val" x="86" y="-14">---</text>
+  </g>
+  <g id="gpuLoad" transform="translate(314 138)">
+    <path id="gpuLoadSector" class="sector" />
+    <path class="arc" d="M62 0 A62 62 0 1 1 -53.69 -31.00" />
+    <g id="gpuLoadMarks"></g>
+    <line id="gpuLoadNeedle" class="needle" x1="0" y1="0" x2="64" y2="0" />
+    <rect class="box" x="2" y="-46" width="90" height="40" />
+    <text id="gpuLoadVal" class="val" x="86" y="-14">---</text>
+  </g>
+  <text class="cyan mid f22" x="219" y="194">LOAD</text>
+  <g id="cpu" transform="translate(136 257)">
+    <path id="cpuSector" class="sector" />
+    <path class="arc" d="M62 0 A62 62 0 1 1 -53.69 -31.00" />
+    <g id="cpuMarks"></g>
+    <line id="cpuNeedle" class="needle" x1="0" y1="0" x2="64" y2="0" />
+    <rect class="box" x="2" y="-46" width="90" height="40" />
+    <text id="cpuVal" class="val" x="86" y="-14">---</text>
+  </g>
+  <g id="gpu" transform="translate(314 257)">
+    <path id="gpuSector" class="sector" />
+    <path class="arc" d="M62 0 A62 62 0 1 1 -53.69 -31.00" />
+    <g id="gpuMarks"></g>
+    <line id="gpuNeedle" class="needle" x1="0" y1="0" x2="64" y2="0" />
+    <rect class="box" x="2" y="-46" width="90" height="40" />
+    <text id="gpuVal" class="val" x="86" y="-14">---</text>
+  </g>
+  <text class="cyan mid f22" x="219" y="313">TEMP</text>
+  <text id="cpuPower" class="end f28" x="166" y="346"></text><text class="cyan mid f22" x="240" y="345">PWR W</text><text id="gpuPower" class="end f28" x="374" y="346"></text>
+  <text id="cpuFan" class="end f28" x="166" y="378"></text><text class="cyan mid f22" x="240" y="377">FAN</text><text id="gpuFan" class="end f28" x="374" y="378"></text>
+  <line x1="96" y1="390" x2="384" y2="390" stroke="#3a424a" stroke-width="2" />
+  <text class="mid" x="240" y="423"><tspan class="cyan f22">COOLANT </tspan><tspan id="coolantVal" class="f34">---</tspan><tspan class="cyan f22"> C</tspan></text>
+  <text class="mid" x="240" y="454"><tspan class="cyan f22">PUMP </tspan><tspan id="pumpVal" class="f28">---</tspan></text>
+</svg>
+<script src="scripts/eicas.js"></script>
+</body>
+</html>
