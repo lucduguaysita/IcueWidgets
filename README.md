@@ -291,7 +291,7 @@ Corsair's documentation: [iCUE widgets](https://docs.elgato.com/icue/widgets/)
 
 ## Status
 
-All five pass Corsair's validator with no warnings. They have been tested in a browser with simulated sensors, not yet on a physical pump LCD.
+All five pass Corsair's validator with no warnings. Tested on a Corsair iCUE Link H170i LCD
 
 This is an independent project, not affiliated with or endorsed by Corsair.
 
